@@ -1,0 +1,6 @@
+service algoservice /vendor/bin/hw/cameraalgoservice
+    class main
+    user system
+    group system
+    ioprio rt 4
+    task_profiles CameraServiceCapacity MaxPerformance

@@ -1,0 +1,76 @@
+# MTK project .rc configure
+
+on early-init
+    exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules mt6357-accdet.ko trace_mmstat.ko
+
+on init
+    mkdir /mnt/media_rw/usbotg 0700 media_rw media_rw
+    mkdir /storage/usbotg 0700 root root
+
+on post-fs-data
+    chown system system /proc/sys/vm/watermark_scale_factor
+    chmod 0664 /proc/sys/vm/watermark_scale_factor
+    write /proc/sys/vm/watermark_scale_factor 40
+
+    chown system system /proc/sys/vm/dirty_background_ratio
+    chmod 0664 /proc/sys/vm/dirty_background_ratio
+    write /proc/sys/vm/dirty_background_ratio 5
+
+    chown system system /proc/sys/vm/dirty_ratio
+    chmod 0664 /proc/sys/vm/dirty_ratio
+    write /proc/sys/vm/dirty_ratio 40
+
+    chown system system /proc/sys/vm/dirty_writeback_centisecs
+    chmod 0664 /proc/sys/vm/dirty_writeback_centisecs
+    write /proc/sys/vm/dirty_writeback_centisecs 300
+
+    chown system system /proc/sys/vm/dirty_expire_centisecs
+    chmod 0664 /proc/sys/vm/dirty_expire_centisecs
+    write /proc/sys/vm/dirty_expire_centisecs 1500
+
+    # Camera AF & Lens Drivers
+    chmod 0660 /dev/MAINAF
+    chown system camera /dev/MAINAF
+    chmod 0660 /dev/MAINAF2
+    chown system camera /dev/MAINAF2
+    chmod 0660 /dev/SUBAF
+    chown system camera /dev/SUBAF
+    chmod 0660 /dev/GAF001AF
+    chown system camera /dev/GAF001AF
+    chmod 0660 /dev/DW9714AF
+    chown system camera /dev/DW9714AF
+    chmod 0660 /dev/LC898212AF
+    chown system camera /dev/LC898212AF
+    chmod 0660 /dev/BU64745GWZAF
+    chown system camera /dev/BU64745GWZAF
+
+    # SMB & SPM
+    chown system system /proc/smb/ScreenComm
+    chmod 0660 /proc/smb/ScreenComm
+    chmod 0660 /dev/spm
+    chown system system /dev/spm
+
+on property:sys.boot_completed=1
+    chmod 0666 /dev/fm
+
+    # Start mmstat
+    mkdir /sys/kernel/tracing/instances/mmstat 711
+    write /sys/kernel/tracing/instances/mmstat/tracing_on 0
+    write /sys/kernel/tracing/instances/mmstat/buffer_size_kb 16
+    write /sys/kernel/tracing/instances/mmstat/events/mmstat/enable 1
+    write /sys/kernel/tracing/instances/mmstat/tracing_on 1
+
+on property:ro.boot.multisim=3
+    setprop ro.boot.multisim 1
+    setprop persist.radio.multisim.config ss
+    setprop persist.vendor.radio.msimmode ss
+
+service fuse_usbotg /system/bin/sdcard -u 1023 -g 1023 -w 1023 -d /mnt/media_rw/usbotg /storage/usbotg
+    class late_start
+    disabled
+
+service spm_script /vendor/bin/spm_loader
+    user system
+    group system
+    class core
+    oneshot

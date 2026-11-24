@@ -1,0 +1,56 @@
+#
+on early-init
+
+on post-fs-data
+
+    # Modem related device nodes
+    mkdir /mnt/vendor/nvdata/md  0770 root system
+    mkdir /mnt/vendor/nvdata/md3  0770 root system
+    mkdir /data/vendor/md3	0770 root system
+    #[SYSD SYS][gettraceability_fcm]Begin added by kaiyi.chen for task 11297152 on 2021-06-29
+    mkdir /mnt/vendor/nvdata/md/s 0770 root system
+    restorecon /mnt/vendor/nvdata/md/s
+    #Begin modified by qianbo.pan for ENCOREVZW-6268 on 2022/10/13
+    #restorecon /dev/block/platform/bootdevice/by-name/simlock
+    #symlink /dev/block/platform/bootdevice/by-name/simlock /mnt/vendor/nvdata/md/s/secro_generic
+    restorecon /dev/block/by-name/simlock
+    symlink /dev/block/by-name/simlock /mnt/vendor/nvdata/md/s/secro_generic
+    #End modified by qianbo.pan for ENCOREVZW-6268 on 2022/10/13
+    chmod 640 /mnt/vendor/nvdata/md/s/secro_generic
+    #[SYSD SYS][gettraceability_fcm]End added by kaiyi.chen for task 11297152 on 2021-06-29
+
+#  Build-in Modified - S
+#    insmod /vendor/lib/modules/ccci_plat.ko
+#    insmod /vendor/lib/modules/ccci.ko
+#  Build-in Modified - E
+#   chown radio radio /sys/class/BOOT/BOOT/boot/md
+    chown radio radio /sys/kernel/ccci/boot
+
+#from ccci_fsd
+    mkdir /data/vendor/mdlpm 0770 system radio
+    restorecon /data/vendor/mdlpm
+#    mkdir /data/vendor/md3 0770 system radio
+    restorecon /data/vendor/md3
+
+    mkdir /data/vendor_de/md 0770 system radio
+    restorecon /data/vendor_de/md
+
+    restorecon_recursive /mnt/vendor/protect_f
+    restorecon_recursive /mnt/vendor/protect_s
+
+#SeLinux
+
+service ccci_mdinit /vendor/bin/ccci_mdinit 0
+    user system
+    group radio system
+    class core
+    priority -20
+    ioprio rt 4
+    oneshot
+
+service ccci3_mdinit /vendor/bin/ccci_mdinit 2
+    user system
+    group radio system
+    class core
+    oneshot
+

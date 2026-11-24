@@ -1,0 +1,29 @@
+# MTK platform .rc configure - scrubbed for boratf LineageOS 24
+# Imports kept for core MediaTek init
+import /vendor/etc/init/hw/init.mt6765.usb.rc
+import /vendor/etc/init/hw/init.project.rc
+import /vendor/etc/init/hw/init.aee.rc
+import /vendor/etc/init/hw/init.connectivity.rc
+import /vendor/etc/init/hw/init.modem.rc
+
+on early-init
+    write /proc/bootprof "INIT:early-init"
+    setprop vendor.all.modules.ready 1
+
+on init
+    write /proc/bootprof "INIT:init"
+    mkdir /dev/stune/io
+    chown root system /dev/stune/io
+    chmod 0664 /dev/stune/io/tasks
+
+    # Core vendor mount points
+    mkdir /mnt/vendor/protect_f 0771 system system
+    mkdir /mnt/vendor/protect_s 0771 system system
+    mkdir /mnt/vendor/nvcfg 0771 system system
+    mkdir /mnt/vendor/nvdata 0771 system system
+
+    # Network core sysctl
+    write /proc/sys/net/core/wmem_max 8388608
+    write /proc/sys/net/core/rmem_max 8388608
+
+# Symlink init.mt6762.rc to init.mt6765.rc

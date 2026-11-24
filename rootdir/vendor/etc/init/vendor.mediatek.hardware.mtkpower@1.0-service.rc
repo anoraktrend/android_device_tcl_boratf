@@ -1,0 +1,10 @@
+service power-hal-1-0 /vendor/bin/hw/vendor.mediatek.hardware.mtkpower@1.0-service
+    class hal
+    capabilities NET_ADMIN
+    user root
+    #[TCT-SAT][PERF]End added by yingbao.wang for fast Boost on 2020/11/4
+    priority -2
+    ioprio be 2
+    # writepid /dev/cpuset/foreground/tasks
+    #[TCT-SAT][PERF]End added by yingbao.wang for fast Boost on 2020/11/4
+    group system readproc wifi media media_rw camera audio
