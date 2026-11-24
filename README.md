@@ -118,6 +118,12 @@ The build does **not** produce a recovery image
 (`PRODUCT_BUILD_RECOVERY_IMAGE := false`); recovery is source-built TWRP in a
 separate tree (`/home/lucy/media/android/twrp-12.1`).
 
+`m otapackage` is unavailable on this tree: with
+`PRODUCT_BUILD_RECOVERY_IMAGE := false` there is no `recovery_fstab`, so
+`build/make/core/Makefile` sets `build_ota_package := false` (lines 5889–5894)
+and the `otapackage` target is never defined. Use plain `m` — this is a
+one-off build; OTA packaging is intentionally out of scope.
+
 ## Flashing
 
 Device is A-only with a 64 MiB boot/recovery. Flash with preloader fastboot
@@ -134,6 +140,11 @@ fastboot flash vbmeta_vendor  out/target/product/boratf/vbmeta_vendor.img
 
 AVB uses test keys; the vbmeta images must be flashed together with the
 images they describe (dm-verity is wired through the stock fstab flags).
+
+Before flashing, verify `super.img` and `vbmeta*.img` in
+`out/target/product/boratf/` are **newer** than `system.img`/`vendor.img`/
+`product.img`/`odm.img`: ninja skips relinking unchanged outputs, so a stale
+`super.img` mixes generations and stale vbmeta descriptors break dm-verity.
 
 ## Bundled apps
 
