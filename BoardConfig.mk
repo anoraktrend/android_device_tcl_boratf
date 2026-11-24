@@ -75,9 +75,8 @@ TARGET_KERNEL_SOURCE := kernel/tcl/boratf
 TARGET_KERNEL_CONFIG := bora_tf_live_defconfig
 TARGET_KERNEL_NO_GCC := true
 
-# clang-r383902 is the toolchain the boratf kernel is validated against.
-# Override with TARGET_KERNEL_CLANG_PATH or place the clang in this path.
-TARGET_KERNEL_CLANG_PATH ?= /home/lucy/Downloads/android-clang-r383902
+# Use clang-r416183b for the boratf kernel, matches the prebuilt in prebuilts/clang/kernel/linux-x86
+TARGET_KERNEL_CLANG_VERSION := r416183b
 
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 
@@ -141,9 +140,10 @@ BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilts/dtbo.img
 # --------------------------------------------------------------------
 BOARD_HAS_MTK_HARDWARE := true
 
-# Stock vendor is an Android 12 (API 31) prebuilt; keep the system side
-# building against the VNDK 31 snapshot.
-BOARD_VNDK_VERSION := 31
+# Stock vendor is an Android 12 (API 31) prebuilt; VNDK 31 is supplied to
+# vendor at runtime by PRODUCT_EXTRA_VNDK_VERSIONS (device.mk). BOARD_VNDK_VERSION
+# is cleared by build/make/core/config.mk after board config is included, so it
+# is a no-op here. Keep it commented for documentation.
 
 # --------------------------------------------------------------------
 # Properties

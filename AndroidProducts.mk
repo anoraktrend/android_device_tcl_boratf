@@ -7,6 +7,7 @@ PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/lineage_boratf.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_boratf-user \
-    lineage_boratf-userdebug \
-    lineage_boratf-eng
+    lineage_boratf-cp2a-user \
+    lineage_boratf-cp2a-userdebug \
+    lineage_boratf-cp2a-eng
+

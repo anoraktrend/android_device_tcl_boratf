@@ -8,7 +8,7 @@
     "target_path": "hardware/mediatek"
   },
   {
-    "repository": "anoraktrend/lineagemoto_boratf",
+    "repository": "anoraktrend/android_kernel_tcl_boratf",
     "target_path": "kernel/tcl/boratf"
   }
 ]

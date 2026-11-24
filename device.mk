@@ -73,11 +73,14 @@ PRODUCT_PACKAGES += \
 # Init / fstab
 # ro.hardware is mt6762 on this device; both names are installed.
 # --------------------------------------------------------------------
+# vendor/etc/fstab.mt6762 is provided by the fstab.mt6762.symlink module in
+# rootdir/Android.bp; only the ramdisk copy is a plain copy rule here.
+# Only the ramdisk copy of fstab.mt6762 is needed; vendor-side copy is handled by the symlink module.
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/init/fstab.mt6765:$(TARGET_COPY_OUT_RAMDISK)/fstab.mt6762 \
     $(DEVICE_PATH)/init/fstab.mt6765:$(TARGET_COPY_OUT_RAMDISK)/fstab.mt6765 \
-    $(DEVICE_PATH)/init/fstab.mt6765:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.mt6762 \
-    $(DEVICE_PATH)/init/fstab.mt6765:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.mt6765
+    $(DEVICE_PATH)/init/fstab.mt6765:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.mt6765 \
+    $(DEVICE_PATH)/rootdir/vendor/etc/init/hw/init.mt6765.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.mt6765.rc
 
 # --------------------------------------------------------------------
 # ION (legacy MTK ion)
@@ -366,6 +369,12 @@ PRODUCT_PACKAGES += \
 # at all.
 PRODUCT_EXTRA_VNDK_VERSIONS := 31
 
+# PRODUCT_SHIPPING_API_LEVEL re-enables PRODUCT_PACKAGES_SHIPPING_API_LEVEL_33
+# (CAS + OMX HIDL services) which the stock vendor HALs still reference.
+# The default sentinel is 10000; stock is Android 13 (API 33). This also
+# keeps VNDK 31 resolution intact for the legacy vendor.
+PRODUCT_SHIPPING_API_LEVEL := 33
+
 # The stock vendor's manifest declares target-level="5" (Android 10), and
 # libvintf picks the framework compatibility matrix to check it against from
 # that level. Android 17 only generates 7/8/202404/202504/202604, so without
@@ -385,10 +394,19 @@ PRODUCT_PACKAGES += \
     boratf_stock_vendor_manifest.xml \
     android.hidl.allocator@1.0-service
 
+# vndservicemanager/ vndservice are gated by PRODUCT_PACKAGES_SHIPPING_API_LEVEL_29.
+# PRODUCT_SHIPPING_API_LEVEL := 33 above re-enables the gate so the vendor
+# partition provides the same service context the stock vendor did.
+PRODUCT_PACKAGES += \
+    vndservicemanager \
+    vndservice \
+    init.mt6762.rc.symlink \
+    fstab.mt6762.symlink
+
 # --------------------------------------------------------------------
 # Proprietary files
 # --------------------------------------------------------------------
-$(call inherit-product, vendor/tcl/boratf/boratf-vendor.mk)
+$(call inherit-product-if-exists, vendor/tcl/boratf/boratf-vendor.mk)
 
 # The stock 4.19.325 vendor kernel cannot satisfy the FCM 7 kernel config
 # requirements (e.g. CONFIG_CFI_CLANG, CONFIG_SHADOW_CALL_STACK). Skip the
