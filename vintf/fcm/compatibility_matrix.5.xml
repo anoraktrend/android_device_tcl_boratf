@@ -5228,13 +5228,5 @@
          Optional: the framework does not require memtrack, it only accepts it.
          With this entry checkvintf reports COMPATIBLE for this system paired
          with the stock vendor, odm and product partitions. -->
-    <hal format="hidl" optional="true">
-        <name>android.hardware.memtrack</name>
-        <transport>hwbinder</transport>
-        <version>1.0</version>
-        <interface>
-            <name>IMemtrack</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
+
 </compatibility-matrix>
