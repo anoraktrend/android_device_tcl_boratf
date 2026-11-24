@@ -345,8 +345,6 @@ vendor/etc/ecc_list_OP236.xml
 vendor/etc/ecc_list_preference.xml
 vendor/etc/factory.ini
 vendor/etc/fstab.enableswap
-vendor/etc/fstab.mt6762
-vendor/etc/fstab.mt6765
 vendor/etc/fstb.cfg
 vendor/etc/game_list.cfg
 vendor/etc/gnss/agps_profiles_conf2.xml
@@ -396,8 +394,6 @@ vendor/etc/init/hw/init.cgroup.rc
 vendor/etc/init/hw/init.connectivity.common.rc
 vendor/etc/init/hw/init.connectivity.rc
 vendor/etc/init/hw/init.modem.rc
-vendor/etc/init/hw/init.mt6762.rc
-vendor/etc/init/hw/init.mt6765.rc
 vendor/etc/init/hw/init.perf.target.rc
 vendor/etc/init/hw/init.project.rc
 vendor/etc/init/hw/init.sensor_1_0.rc
@@ -1576,13 +1572,13 @@ vendor/lib64/vendor.tct.hardware.sysinfo-V2-ndk_platform.so
 vendor/lib64/vendor.trustonic.tee.tui@1.0.so
 vendor/lib64/vendor.trustonic.tee@1.0.so
 vendor/lib64/vendor.trustonic.tee@1.1.so
-vendor/res/images/lcd_test_00.png
-vendor/res/images/lcd_test_01.png
-vendor/res/images/lcd_test_02.png
-vendor/res/sound/ringtone.wav
-vendor/res/sound/testpattern1.wav
-vendor/ro.prop
-vendor/rw.prop
+# vendor/res/images/lcd_test_00.png
+# vendor/res/images/lcd_test_01.png
+# vendor/res/images/lcd_test_02.png
+# vendor/res/sound/ringtone.wav
+# vendor/res/sound/testpattern1.wav
+# vendor/ro.prop
+# vendor/rw.prop
 
 # ODM (SKU properties and single-SIM vintf manifest from stock odm)
 odm/etc/LD.prop
