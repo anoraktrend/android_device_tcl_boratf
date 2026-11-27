@@ -377,14 +377,12 @@ PRODUCT_SHIPPING_API_LEVEL := 33
 
 # The stock vendor's manifest declares target-level="5" (Android 10), and
 # libvintf picks the framework compatibility matrix to check it against from
-# that level. Android 17 only generates 7/8/202404/202504/202604, so without
-# these two files the check cannot even start ("Cannot find framework matrix at
-# FCM version 5"). The TDA GSI ships both for the same reason. See the Android.bp
-# entry for the measurement that made this preferable to raising the vendor's
-# target-level.
-PRODUCT_PACKAGES += \
-    compatibility_matrix.5.xml \
-    compatibility_matrix.6.xml
+# that level. At Android 16 (this tree) the platform generates
+# compatibility_matrix.5.xml/.6.xml itself, so there is nothing to ship here -
+# the lineage-24 prebuilts were removed because they packaging-conflict with
+# the platform copies. (On Android 17 they had to be shipped from the device
+# tree; see the lineage-24 branch for the measurement that made that
+# preferable to raising the vendor's target-level.)
 
 # Framework HALs the stock vendor's device compatibility matrix requires that
 # Android 17 no longer declares (see vintf/boratf_stock_vendor_manifest.xml),
