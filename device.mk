@@ -233,8 +233,13 @@ $(call soong_config_set_bool,mediatek_wifi_hal,use_pre_baklava_qpr0_struct,true)
 # HIDL interface libraries (audio 7.0, camera.provider 2.x, wifi 1.x,
 # radio 1.x, secure_element, tetheroffload, ...), MTK interface libraries
 # (vendor.mediatek.hardware.*) and MTK-specific shims (libaedv, libladder,
-# libmnl, libprotobuf-cpp-lite-3.9.1-vendorcompat, libkeystore-wifi-hidl,
+# libprotobuf-cpp-lite-3.9.1-vendorcompat, libkeystore-wifi-hidl,
 # libmtkperf_client_vendor, libpowerhalwrap_vendor, ...).
+#
+# libmnl is NOT here at lineage-23.2: the platform has no external/libmnl
+# (an Android 17 addition), so the stock blob copy provides
+# vendor/lib64/libmnl.so instead (restored to the proprietary tree +
+# boratf-vendor.mk; consumer: mnld).
 #
 # tools/filter-conflicts.py dropped the stock copies of those paths because
 # the platform *stages* them; unless the modules are selected here neither
@@ -302,7 +307,6 @@ PRODUCT_PACKAGES += \
     libkeymaster41 \
     libkeystore-wifi-hidl \
     libladder \
-    libmnl \
     libmtkperf_client_vendor \
     libopus \
     libpowerhalwrap_vendor \
