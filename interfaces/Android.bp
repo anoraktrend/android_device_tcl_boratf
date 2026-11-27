@@ -1,0 +1,8 @@
+// Package root for the vendored MTK vendor HIDL interfaces (see the
+// per-interface dirs below, copied from hardware/mediatek@lineage-24.0).
+// hardware/mediatek@lineage-23.2 does not declare this root; without it
+// hidl-gen cannot resolve the vendor.mediatek.hardware.* packages.
+hidl_package_root {
+    name: "vendor.mediatek.hardware",
+    path: "device/tcl/boratf/interfaces/hardware",
+}
