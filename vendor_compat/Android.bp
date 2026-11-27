@@ -43,6 +43,11 @@ cc_library_shared {
         "android.hardware.keymaster@3.0",
         "android.hardware.keymaster@4.0",
         "android.hardware.keymaster@4.1",
+        // light@2.0: at A16 the platform module exists (its phantom vendor
+        // install collides with the stock blob copy), so it is provided by
+        // the module's vendor variant here instead of the blob. Consumer:
+        // vendor/bin/factory.
+        "android.hardware.light@2.0",
         "android.hardware.radio.config@1.0",
         "android.hardware.radio.config@1.1",
         "android.hardware.radio.config@1.2",
